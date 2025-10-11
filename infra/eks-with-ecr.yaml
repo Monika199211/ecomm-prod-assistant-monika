@@ -4,7 +4,7 @@ Description: Standalone EKS Cluster with NodeGroup and ECR Repository
 Parameters:
   ClusterName:
     Type: String
-    Default: product-assistant-cluster-v2
+    Default: ecomm-assistant-fresh
   NodeInstanceType:
     Type: String
     Default: t3.medium
@@ -13,7 +13,7 @@ Parameters:
     Default: 2
   ECRRepositoryName:
     Type: String
-    Default: product-assistant
+    Default: ecomm-assistant-fresh
 
 Resources:
   ### --- VPC ---
@@ -108,7 +108,7 @@ Resources:
   ProductAssistantECR:
     Type: AWS::ECR::Repository
     Properties:
-      RepositoryName: !Ref ECRRepositoryName
+      RepositoryName: !Ref ECRRepositoryName  
       ImageScanningConfiguration:
         ScanOnPush: true
       ImageTagMutability: MUTABLE
@@ -131,7 +131,7 @@ Resources:
   EKSCluster:
     Type: AWS::EKS::Cluster
     Properties:
-      Name: ecomm-assistant-fresh
+      Name: !Ref ClusterName 
       RoleArn: !GetAtt EKSClusterRole.Arn
       ResourcesVpcConfig:
         SubnetIds:
