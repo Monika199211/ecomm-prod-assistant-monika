@@ -7,10 +7,10 @@ Parameters:
     Default: ecomm-prod-assistant-final
   NodeInstanceType:
     Type: String
-    Default: t3.medium
+    Default: t2.medium
   DesiredCapacity:
     Type: Number
-    Default: 2
+    Default: 1
   ECRRepositoryName:
     Type: String
     Default: ecomm-prod-assistant-final 
