@@ -4,7 +4,7 @@ Description: Standalone EKS Cluster with NodeGroup and ECR Repository
 Parameters:
   ClusterName:
     Type: String
-    Default: ecomm-assistant-fresh
+    Default: ecomm-prod-assistant-final
   NodeInstanceType:
     Type: String
     Default: t3.medium
@@ -13,7 +13,7 @@ Parameters:
     Default: 2
   ECRRepositoryName:
     Type: String
-    Default: ecomm-assistant-fresh
+    Default: ecomm-prod-assistant-final 
 
 Resources:
   ### --- VPC ---
